@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+    <h1>Página Inicial</h1>
+    <h3>Lista de Nomes:</h3>
+
+    <ul>
+        {% for nome in nomes %}
+            <li>{{ nome }}</li>
+        {% empty %}
+            <li>Nenhum nome na lista.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

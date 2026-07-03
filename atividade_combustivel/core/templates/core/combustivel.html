@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Cálculos de Combustível</title>
+    <style>
+        body { font-family: 'Times New Roman', serif; padding: 20px; }
+        h2 { text-align: center; }
+        
+        fieldset {
+            border: 1px solid #999;
+            padding: 15px;
+            margin-bottom: 20px;
+            width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        legend {
+            font-weight: bold;
+            padding: 0 5px;
+        }
+
+        .linha { margin-bottom: 10px; }
+        label { display: inline-block; width: 80px; }
+        input[type="text"], input[type="number"] { width: 150px; }
+        
+        .radio-group { margin: 10px 0; }
+        
+        button { margin-top: 10px; padding: 5px 15px; cursor: pointer; }
+
+        .obs { width: 600px; margin: 0 auto; margin-top: 40px;}
+    </style>
+</head>
+<body>
+    <h2>Sistema de Cálculos de Combustível</h2>
+    <form method="POST">
+        {% csrf_token %}
+
+        <fieldset>
+            <legend>Consumo</legend>
+
+            <div class="linha">
+                <label>Carro:</label>
+                <input type="text" name="carro" value="{{ carro|default:'' }}" required>
+            </div>
+
+            <div class="linha">
+                <label>Valor:</label>
+                <input type="text" name="valor" value="{{ valor|default:'' }}" required>
+            </div>
+
+            <div class="linha">
+                <label>Km_Atual:</label>
+                <input type="text" name="km_atual" value="{{ km_atual|default:'' }}" required>
+            </div>
+
+            <div class="radio_group">
+                <input type="radio" name="opcao_combustivel" value="alcool" id="alc"
+                {% if tipo_selecionado == 'alcool' %}checked{% endif %} required>
+                <label for="alc" style="width: auto;">Álcool 3,15</label>
+
+                <input type="radio" name="opcao_combustivel" value="gasolina" id="gas"
+                {% if tipo_selecionado == 'gasolina' %}checked{% endif %}
+                <label for="gas" style="width: auto;">Gasolina 4,05</label>
+            </div>
+
+            <button type="submit">Calcular</button>
+        </fieldset>
+    </form>
+
+    {% if mensagem %}
+    <fieldset>
+        <legend>Consumo</legend>
+        <p><strong>Resultado:</strong> {{ mensagem }}</p>
+    </fieldset>
+    {% endif %}
+
+    <div class="obs">
+        <p>* Observação:</p>
+        <ul>
+            <li>O carro à <strong>álcool</strong> consome <strong>10,5 km</strong> por litro</li>
+            <li>O carro à <strong>gasolina</strong> consome <strong>12,5km</strong> por litro</li>
+        </ul>
+    </div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Site Django</title>
+</head>
+<body>
+    <nav style="background: #eee; padding: 10px;">
+        <a href="{% url 'home' %}">Início</a>
+        <a href="{% url 'sobre' %}">Sobre</a>
+        <a href="{% url 'contato' %}">Contato</a>
+    </nav>
+    <hr>
+    <main>
+        {% block content%}
+        {% endblock %}
+    </main>
+</body>
+</html>
